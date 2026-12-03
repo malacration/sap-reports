@@ -4,6 +4,7 @@ plugins {
 	kotlin("plugin.spring") version "2.4.21"
 	id("org.springframework.boot") version "4.1.2"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("org.owasp.dependencycheck") version "12.2.2"
 }
 
 group = "br.andrew"
@@ -18,6 +19,16 @@ java {
 
 repositories {
 	mavenCentral()
+}
+
+// Gate de CVE no CI (`./gradlew dependencyCheckAnalyze`): falha com CVSS >= 7.
+// A chave da NVD vem do ambiente (secret NVD_API_KEY no GitHub) e nunca e versionada.
+dependencyCheck {
+	failBuildOnCVSS = 7.0f
+	failOnError = true
+	skipTestGroups = false
+	formats = listOf("HTML", "JSON")
+	System.getenv("NVD_API_KEY")?.takeIf { it.isNotBlank() }?.let { nvd.apiKey = it }
 }
 
 dependencies {

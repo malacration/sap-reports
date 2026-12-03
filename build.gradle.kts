@@ -24,6 +24,7 @@ repositories {
 // Gate de CVE no CI (`./gradlew dependencyCheckAnalyze`): falha com CVSS >= 7.
 // A chave da NVD vem do ambiente (secret NVD_API_KEY no GitHub) e nunca e versionada.
 dependencyCheck {
+	providers.gradleProperty("nvdAutoUpdate").orNull?.let { autoUpdate = it.toBoolean() }
 	failBuildOnCVSS = 7.0f
 	failOnError = true
 	skipTestGroups = false

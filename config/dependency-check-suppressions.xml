@@ -10,4 +10,19 @@
         <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring-boot-devtools@.*$</packageUrl>
         <cve>CVE-2022-31691</cve>
     </suppress>
+    <!--
+      Supressao TEMPORARIA (expira em 2027-03-31, o gate volta a alertar): DOMPurify embutido no swagger-ui do
+      wiremock-standalone 3.13.2, dependencia so de teste (testImplementation). O swagger-ui so e servido pelo
+      mock server dentro dos testes e o wiremock nao entra no bootJar. Em 2026-12-09 nao ha release estavel do
+      WireMock com DOMPurify corrigido (3.13.2 e a ultima; o 4.0.0-beta.44 ainda casa CVE-2026-116803).
+      Revisar quando o WireMock 4 sair (GA).
+      O schema 1.3 aceita so um de filePath/sha1/gav/packageUrl por regra; usamos o filePath (mais restrito:
+      so os JS do swagger-ui dentro do jar 3.13.2) e as CVEs listadas, todas do DOMPurify.
+    -->
+    <suppress until="2027-03-31Z">
+        <notes>Test-only: DOMPurify in swagger-ui bundled in wiremock-standalone 3.13.2 (testImplementation), served only by the in-test mock server, never in the bootJar. No fixed WireMock release as of 2026-12-09; revisit on WireMock 4 GA.</notes>
+        <filePath regex="true">^.*/wiremock-standalone-3\.13\.2\.jar/assets/swagger-ui/swagger-ui-dist/[^/]+\.js$</filePath>
+        <cve>CVE-2026-65898</cve>
+        <cve>CVE-2026-116803</cve>
+    </suppress>
 </suppressions>

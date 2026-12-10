@@ -3,6 +3,9 @@ name: Teste e Relatorio de cobertura
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   teste:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
           java-version: '25'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       - name: Run Coverage
         run: |
@@ -30,7 +33,7 @@ jobs:
           dotnet-quality: 'ga'
 
       - name: ReportGenerator
-        uses: danielpalme/ReportGenerator-GitHub-Action@5.3.11
+        uses: danielpalme/ReportGenerator-GitHub-Action@62f9e70ab348d56eee76d446b4db903a85ab0ea8 # 5.3.11
         with:
           reports: ${{ github.workspace }}/build/jacoco.xml
           targetdir: 'coveragereport'
